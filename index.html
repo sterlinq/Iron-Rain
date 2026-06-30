@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>IRONGATE — SF Selection Prep</title>
+
+<!-- PWA / installability -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#080909">
+
+<!-- iOS standalone app behavior -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IRONGATE">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="apple-touch-icon" sizes="120x120" href="./icon-120.png">
+<link rel="apple-touch-icon" sizes="152x152" href="./icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="./icon-167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./icon-16.png">
+
+<style>
+/* Respect iPhone notch / home-indicator safe areas when running standalone */
+body{
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#080909;
+  --surface:#101213;
+  --raised:#161819;
+  --border:#232628;
+  --border2:#2c3033;
+  --muted:#4b5563;
+  --dim:#6b7280;
+  --ash:#9ca3af;
+  --ghost:#d1d5db;
+  --white:#edecea;
+  --red:#b91c1c;
+  --red-dim:#7f1d1d;
+  --amber:#d97706;
+  --amber-dim:#78350f;
+  --green:#15803d;
+  --green-bright:#22c55e;
+  --blue:#1d4ed8;
+  --blue-bright:#60a5fa;
+  --mono:'Share Tech Mono',monospace;
+  --cond:'Barlow Condensed',sans-serif;
+  --sans:'Barlow',sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ghost);font-family:var(--sans);line-height:1.5;min-height:100vh;overflow-x:hidden}
+
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:0;
+  padding:0;
+  height:48px;
+}
+.topbar-brand{
+  padding:0 1.25rem;
+  font-family:var(--cond);font-weight:900;font-size:1.1rem;
+  letter-spacing:0.06em;text-transform:uppercase;color:var(--white);
+  border-right:1px solid var(--border);height:100%;display:flex;align-items:center;
+  flex-shrink:0;
+}
+.topbar-brand span{color:var(--red)}
+.week-tabs{
+  display:flex;gap:0;overflow-x:auto;flex:1;
+  scrollbar-width:none;
+}
+.week-tabs::-webkit-scrollbar{display:none}
+.wtab{
+  font-family:var(--mono);font-size:0.65rem;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--muted);
+  padding:0 1rem;height:48px;display:flex;align-items:center;
+  border-right:1px solid var(--border);cursor:pointer;
+  white-space:nowrap;transition:color .15s,background .15s;
+  flex-shrink:0;position:relative;
+}
+.wtab:hover{color:var(--ash);background:var(--surface)}
+.wtab.active{color:var(--amber);background:var(--surface)}
+.wtab.active::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--amber);
+}
+.wtab .wdot{
+  width:5px;height:5px;border-radius:50%;background:var(--green-bright);
+  margin-left:0.4rem;display:none;
+}
+.wtab.has-progress .wdot{display:block}
+
+.hero{
+  padding:2.5rem 1.5rem 2rem;
+  border-bottom:1px solid var(--border);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 80px,
+    rgba(255,255,255,0.012) 80px,
+    rgba(255,255,255,0.012) 81px
+  );
+  position:relative;
+}
+.hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--red) 0%,var(--amber) 60%,transparent 100%);
+}
+.hero-eyebrow{
+  font-family:var(--mono);font-size:0.6rem;letter-spacing:0.25em;
+  color:var(--red);text-transform:uppercase;margin-bottom:0.5rem;
+}
+.hero h1{
+  font-family:var(--cond);font-weight:900;font-size:clamp(2.2rem,6vw,3.6rem);
+  line-height:0.92;text-transform:uppercase;color:var(--white);
+  letter-spacing:-0.01em;margin-bottom:1rem;
+}
+.hero h1 em{color:var(--amber);font-style:normal}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:0;
+  border:1px solid var(--border);
+  width:fit-content;
+  max-width:100%;
+}
+.hstat{
+  padding:0.5rem 1.1rem;
+  border-right:1px solid var(--border);
+  font-family:var(--mono);
+}
+.hstat:last-child{border-right:none}
+.hstat-val{font-size:1rem;color:var(--white);letter-spacing:0.05em}
+.hstat-key{font-size:0.55rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;margin-top:0.1rem}
+
+.layout{display:flex;min-height:calc(100vh - 48px)}
+
+.sidebar{
+  width:220px;flex-shrink:0;
+  border-right:1px solid var(--border);
+  position:sticky;top:48px;height:calc(100vh - 48px);
+  overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+  background:var(--surface);
+}
+@media(max-width:700px){.sidebar{display:none}}
+.sidebar-head{
+  padding:0.75rem 1rem;
+  font-family:var(--mono);font-size:0.6rem;color:var(--muted);
+  letter-spacing:0.18em;text-transform:uppercase;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:var(--surface);z-index:5;
+}
+.day-btn{
+  display:flex;align-items:center;
+  padding:0.6rem 1rem;gap:0.6rem;
+  cursor:pointer;border-bottom:1px solid var(--border);
+  transition:background .12s;
+  border-left:2px solid transparent;
+}
+.day-btn:hover{background:var(--raised)}
+.day-btn.active{background:var(--raised);border-left-color:var(--amber)}
+.day-btn.rest-day{opacity:0.5}
+.day-num{
+  font-family:var(--mono);font-size:0.65rem;color:var(--muted);
+  min-width:1.8rem;
+}
+.day-label{font-size:0.8rem;color:var(--ghost);font-weight:500;flex:1}
+.day-type-pill{
+  font-family:var(--mono);font-size:0.5rem;letter-spacing:0.1em;
+  padding:0.15rem 0.4rem;text-transform:uppercase;
+}
+.pill-str{background:rgba(29,78,216,0.2);color:var(--blue-bright);border:1px solid rgba(29,78,216,0.4)}
+.pill-met{background:rgba(185,28,28,0.2);color:#f87171;border:1px solid rgba(185,28,28,0.4)}
+.pill-hybrid{background:rgba(217,119,6,0.15);color:var(--amber);border:1px solid rgba(217,119,6,0.3)}
+.pill-rest{background:rgba(75,85,99,0.2);color:var(--muted);border:1px solid var(--border)}
+.pill-run{background:rgba(34,197,94,0.1);color:var(--green-bright);border:1px solid rgba(34,197,94,0.3)}
+.day-done-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--green-bright);flex-shrink:0;display:none;
+}
+.day-btn.completed .day-done-dot{display:block}
+
+.content{flex:1;min-width:0;padding:1.5rem;max-width:820px}
+
+.week-progress-bar{
+  height:3px;background:var(--border);margin-bottom:1.5rem;
+  border-radius:0;overflow:hidden;
+}
+.week-progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--red),var(--amber));
+  width:0%;transition:width .4s;
+}
+
+.day-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  margin-bottom:1px;
+}
+.day-card-header{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:0.85rem 1.1rem;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  user-select:none;
+}
+.day-card-header:hover .day-card-title{color:var(--white)}
+.day-card-num{
+  font-family:var(--mono);font-size:0.6rem;color:var(--muted);
+  letter-spacing:0.1em;min-width:3rem;
+}
+.day-card-title{
+  font-family:var(--cond);font-weight:700;font-size:1.1rem;
+  text-transform:uppercase;letter-spacing:0.05em;color:var(--ghost);
+  flex:1;transition:color .12s;
+}
+.day-card-meta{
+  font-family:var(--mono);font-size:0.6rem;color:var(--muted);
+  text-align:right;
+}
+.day-card-body{padding:1.1rem}
+
+.rest-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:1rem 1.1rem;
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:1px;
+  opacity:0.6;
+}
+.rest-label{
+  font-family:var(--cond);font-weight:700;font-size:1rem;
+  text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);
+}
+.rest-note{font-size:0.8rem;color:var(--muted)}
+
+.section-head{
+  font-family:var(--mono);font-size:0.6rem;letter-spacing:0.2em;
+  text-transform:uppercase;margin-bottom:0.5rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.section-head.str-color{color:var(--blue-bright)}
+.section-head.met-color{color:#f87171}
+.section-head.ruck-color{color:var(--ash)}
+.section-head.run-color{color:var(--green-bright)}
+.section-divider{flex:1;height:1px;background:var(--border)}
+
+.block-wrap{margin-bottom:1.25rem}
+
+.ex-row{
+  display:grid;
+  grid-template-columns:1.8rem 1fr auto;
+  align-items:start;gap:0.5rem 0.75rem;
+  padding:0.6rem 0.5rem;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  border-left:2px solid transparent;
+  transition:background .1s,border-color .1s;
+}
+.ex-row:last-child{border-bottom:none}
+.ex-row:hover{background:var(--raised);border-left-color:var(--border2)}
+.ex-row.done{opacity:0.45;border-left-color:var(--green)}
+.ex-row.done .ex-row-name{text-decoration:line-through;color:var(--muted)}
+.ex-idx{font-family:var(--mono);font-size:0.6rem;color:var(--muted);padding-top:0.15rem}
+.ex-row-name{
+  font-family:var(--cond);font-weight:700;font-size:0.97rem;
+  text-transform:uppercase;letter-spacing:0.04em;color:var(--ghost);
+  line-height:1.2;
+}
+.ex-row-note{font-size:0.75rem;color:var(--muted);margin-top:0.15rem;line-height:1.5}
+.ex-row-spec{
+  font-family:var(--mono);font-size:0.78rem;color:var(--amber);
+  text-align:right;white-space:nowrap;
+}
+.ex-row-spec .unit{
+  display:block;font-size:0.55rem;color:var(--muted);
+  letter-spacing:0.1em;text-transform:uppercase;margin-top:0.1rem;
+}
+
+.mark-done-btn{
+  display:block;width:100%;
+  margin-top:1rem;
+  font-family:var(--mono);font-size:0.7rem;letter-spacing:0.15em;
+  text-transform:uppercase;
+  background:transparent;border:1px solid var(--green);
+  color:var(--green-bright);padding:0.6rem;cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.mark-done-btn:hover{background:var(--green);color:var(--bg)}
+.mark-done-btn.day-complete{background:var(--green);color:var(--bg);pointer-events:none}
+
+.week-summary{
+  background:var(--surface);border:1px solid var(--border);
+  padding:1rem;margin-top:1.5rem;
+}
+.wsummary-title{
+  font-family:var(--mono);font-size:0.6rem;color:var(--amber);
+  letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.75rem;
+}
+.wsummary-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:1px;
+}
+.wsummary-cell{
+  background:var(--raised);padding:0.75rem;text-align:center;
+}
+.wsummary-val{
+  font-family:var(--cond);font-weight:900;font-size:1.4rem;color:var(--white);
+}
+.wsummary-key{
+  font-family:var(--mono);font-size:0.55rem;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.12em;margin-top:0.2rem;
+}
+.reset-btn{
+  display:block;width:100%;margin-top:1rem;
+  font-family:var(--mono);font-size:0.6rem;letter-spacing:0.15em;
+  text-transform:uppercase;background:transparent;border:1px solid var(--border2);
+  color:var(--muted);padding:0.5rem;cursor:pointer;transition:all .15s;
+}
+.reset-btn:hover{border-color:var(--red);color:var(--red)}
+
+.mobile-day-select{
+  display:none;
+  padding:0.75rem 1rem;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+}
+@media(max-width:700px){.mobile-day-select{display:flex;gap:0.4rem;overflow-x:auto;scrollbar-width:none}}
+.mobile-day-select::-webkit-scrollbar{display:none}
+.mday-btn{
+  font-family:var(--mono);font-size:0.6rem;letter-spacing:0.08em;
+  text-transform:uppercase;padding:0.3rem 0.6rem;
+  border:1px solid var(--border);color:var(--muted);
+  background:transparent;cursor:pointer;white-space:nowrap;
+  flex-shrink:0;transition:all .12s;
+}
+.mday-btn.active{border-color:var(--amber);color:var(--amber);background:rgba(217,119,6,0.1)}
+.mday-btn.done-m{border-color:var(--green);color:var(--green-bright)}
+
+@media(max-width:700px){.content{padding:1rem 0.75rem}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+const PHASES = [
+  {weeks:[1,2], name:"Baseline", intent:"Build the aerobic and structural foundation. Learn the movement patterns. Weights are moderate — own the technique. Two dedicated run days added this cycle: a medium run Tuesday, a longer run Friday."},
+  {weeks:[3,4], name:"Volume", intent:"Volume climbs across all categories. More reps, more rounds, more mileage. The longer runs extend to 5–6 miles. Manage fatigue intelligently."},
+  {weeks:[5,6], name:"Intensity", intent:"Load increases on the bar. Metcons get denser. Long runs push to 6+ miles. You should feel the cumulative demand across all six days."},
+  {weeks:[7],   name:"Peak",    intent:"Maximum effort week. Everything is near or at ceiling. Long run hits 7 miles. This is the real test of the program."},
+  {weeks:[8],   name:"Taper",   intent:"Reduced volume, maintained intensity. Runs shorten but pace stays honest. Arrive at the gate recovered, sharp, and confident."},
+];
+
+const STR = (sets,reps,load,note) => ({sets,reps,load,note});
+const ME  = (name,spec,unit,note) => ({name,spec,unit,note});
+
+const PROGRAM = [
+// ── WEEK 1 ── ~8.5 mi total (2 mi ruck Sat + 3 mi run Tue + 3 mi run Fri + sprint volume)
+{week:1, day:1, label:"Monday", type:"hybrid", duration:"80 min",
+ strength:{focus:"Squat / Hinge", movements:[
+   {name:"Back Squat",        ...STR(4,6,"65% 1RM","Full depth, controlled descent, 2-sec pause at bottom")},
+   {name:"Romanian Deadlift", ...STR(3,8,"60% 1RM","Hinge at hip, neutral spine, feel the hamstring load")},
+ ]},
+ metcon:{name:"CHIPPER A", rounds:1, note:"For time", exercises:[
+   ME("Burpees","33","reps","Chest to deck, full jump"),
+   ME("Pull-ups","28","reps","Dead hang, chin over bar"),
+   ME("Push-ups","44","reps","Chest to deck, full lockout"),
+   ME("Air Squats","55","reps","Below parallel"),
+   ME("Sit-ups","55","reps","Unanchored feet"),
+   ME("Shuttle Runs","11×20m","sprints","Touch the line each turn"),
+ ]}
+},
+{week:1, day:2, label:"Tuesday", type:"run-met", duration:"65 min",
+ run:{distance:"3 mi", pace:"Comfortable aerobic — conversational pace", note:"Steady state before the metcon. No sprinting."},
+ metcon:{name:"CHIPPER B", rounds:1, note:"For time — after run", exercises:[
+   ME("Box Jumps / Tuck Jumps","44","reps","Full hip extension at top"),
+   ME("Push-ups","66","reps","No pause at top"),
+   ME("Walking Lunges","44","each leg","Arms extended overhead"),
+   ME("Flutter Kicks","66","4-ct reps","6 inches, back flat"),
+   ME("Mountain Climbers","66","each leg","Fast and controlled"),
+ ]}
+},
+{week:1, day:3, label:"Wednesday", type:"hybrid", duration:"75 min",
+ strength:{focus:"Press / Pull", movements:[
+   {name:"Overhead Press",        ...STR(4,6,"65% 1RM","Full lockout overhead, no leg drive")},
+   {name:"Barbell Bent-Over Row", ...STR(3,8,"60% 1RM","Chest parallel to floor, pull to lower ribs")},
+ ]},
+ metcon:{name:"AMRAP 20", rounds:"20 min AMRAP", note:"Max rounds", exercises:[
+   ME("Pull-ups","9","reps",""),
+   ME("Push-ups","18","reps",""),
+   ME("Air Squats","27","reps",""),
+ ]}
+},
+{week:1, day:4, label:"Thursday", type:"hybrid", duration:"80 min",
+ strength:{focus:"Squat / Hinge", movements:[
+   {name:"Deadlift",    ...STR(4,5,"70% 1RM","Reset every rep, full extension at top")},
+   {name:"Front Squat", ...STR(3,6,"60% 1RM","Elbows high, upright torso")},
+ ]},
+ metcon:{name:"CHIPPER C", rounds:1, note:"For time", exercises:[
+   ME("Burpees","44","reps",""),
+   ME("Dips","33","reps","Full range, lockout at top"),
+   ME("Sit-ups","66","reps",""),
+   ME("Push-ups","55","reps",""),
+   ME("Sandbag Carry","400m","carry","50 lb, no drops"),
+ ]}
+},
+{week:1, day:5, label:"Friday", type:"run-met", duration:"75 min",
+ run:{distance:"3 mi", pace:"Moderate effort — push the last mile", note:"This is the long run day. Build to it each week."},
+ metcon:{name:"5-ROUND GRINDER", rounds:5, note:"5 rounds for time — after run", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Squats","33","reps",""),
+   ME("Burpees","11","reps",""),
+ ]}
+},
+{week:1, day:6, label:"Saturday", type:"ruck-met", duration:"70 min",
+ ruck:{distance:"2 mi", weight:"35 lb", pace:"4.5 mph"},
+ metcon:{name:"FINISHER", rounds:1, note:"Immediately after ruck", exercises:[
+   ME("Push-ups","55","reps",""),
+   ME("Sit-ups","55","reps",""),
+   ME("Air Squats","55","reps",""),
+   ME("Pull-ups","22","reps",""),
+ ]}
+},
+{week:1, day:7, label:"Sunday", type:"rest"},
+
+// ── WEEK 2 ── ~9.5 mi total
+{week:2, day:1, label:"Monday", type:"hybrid", duration:"75 min",
+ strength:{focus:"Squat / Hinge", movements:[
+   {name:"Back Squat",        ...STR(4,6,"67% 1RM","Add 5 lb from last week if form held")},
+   {name:"Romanian Deadlift", ...STR(3,8,"62% 1RM","Slow eccentric, 3-sec lower")},
+ ]},
+ metcon:{name:"CHIPPER A+", rounds:1, note:"For time", exercises:[
+   ME("Burpees","39","reps",""),
+   ME("Pull-ups","33","reps",""),
+   ME("Push-ups","55","reps",""),
+   ME("Air Squats","66","reps",""),
+   ME("Sit-ups","66","reps",""),
+   ME("Shuttle Runs","13×20m","sprints",""),
+ ]}
+},
+{week:2, day:2, label:"Tuesday", type:"run-met", duration:"70 min",
+ run:{distance:"3.5 mi", pace:"Comfortable aerobic — build to moderate effort last half mile", note:""},
+ metcon:{name:"CHIPPER B+", rounds:1, note:"For time — after run", exercises:[
+   ME("Box Jumps / Tuck Jumps","55","reps",""),
+   ME("Push-ups","77","reps",""),
+   ME("Walking Lunges","55","each leg","Overhead arms"),
+   ME("Flutter Kicks","77","4-ct reps",""),
+   ME("Mountain Climbers","77","each leg",""),
+ ]}
+},
+{week:2, day:3, label:"Wednesday", type:"hybrid", duration:"75 min",
+ strength:{focus:"Press / Pull", movements:[
+   {name:"Overhead Press",        ...STR(4,6,"67% 1RM","Strict, no leg drive")},
+   {name:"Barbell Bent-Over Row", ...STR(3,8,"62% 1RM","")},
+ ]},
+ metcon:{name:"AMRAP 22", rounds:"22 min AMRAP", note:"Max rounds", exercises:[
+   ME("Pull-ups","9","reps",""),
+   ME("Push-ups","18","reps",""),
+   ME("Air Squats","27","reps",""),
+ ]}
+},
+{week:2, day:4, label:"Thursday", type:"hybrid", duration:"80 min",
+ strength:{focus:"Squat / Hinge", movements:[
+   {name:"Deadlift",    ...STR(4,5,"72% 1RM","")},
+   {name:"Front Squat", ...STR(3,6,"62% 1RM","")},
+ ]},
+ metcon:{name:"CHIPPER C+", rounds:1, note:"For time", exercises:[
+   ME("Burpees","50","reps",""),
+   ME("Dips","39","reps",""),
+   ME("Sit-ups","77","reps",""),
+   ME("Push-ups","66","reps",""),
+   ME("Sandbag Carry","600m","carry","50 lb, no drops"),
+ ]}
+},
+{week:2, day:5, label:"Friday", type:"run-met", duration:"80 min",
+ run:{distance:"4 mi", pace:"Moderate — push the last mile hard", note:"Long run day. Add 1 mile from last week."},
+ metcon:{name:"6-ROUND GRINDER", rounds:6, note:"6 rounds for time — after run", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Squats","33","reps",""),
+   ME("Burpees","11","reps",""),
+ ]}
+},
+{week:2, day:6, label:"Saturday", type:"ruck-met", duration:"70 min",
+ ruck:{distance:"2 mi", weight:"35 lb", pace:"4.5 mph"},
+ metcon:{name:"FINISHER+", rounds:1, note:"Immediately after ruck", exercises:[
+   ME("Push-ups","66","reps",""),
+   ME("Sit-ups","66","reps",""),
+   ME("Air Squats","66","reps",""),
+   ME("Pull-ups","28","reps",""),
+ ]}
+},
+{week:2, day:7, label:"Sunday", type:"rest"},
+
+// ── WEEK 3 ── ~10 mi total
+{week:3, day:1, label:"Monday", type:"hybrid", duration:"80 min",
+ strength:{focus:"Squat / Hinge — Volume", movements:[
+   {name:"Back Squat",        ...STR(5,5,"70% 1RM","Volume spike — 5 sets this week")},
+   {name:"Romanian Deadlift", ...STR(4,8,"65% 1RM","")},
+ ]},
+ metcon:{name:"DENSITY CHIPPER", rounds:1, note:"For time", exercises:[
+   ME("Burpees","55","reps",""),
+   ME("Pull-ups","44","reps",""),
+   ME("Push-ups","83","reps",""),
+   ME("Air Squats","83","reps",""),
+   ME("Sit-ups","83","reps",""),
+   ME("Shuttle Runs","17×20m","sprints",""),
+ ]}
+},
+{week:3, day:2, label:"Tuesday", type:"run-met", duration:"75 min",
+ run:{distance:"4 mi", pace:"Aerobic base — negative split, second 2 miles faster", note:""},
+ metcon:{name:"TRIPLET GRIND", rounds:7, note:"7 rounds for time — after run", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Squats","33","reps",""),
+ ]}
+},
+{week:3, day:3, label:"Wednesday", type:"hybrid", duration:"80 min",
+ strength:{focus:"Press / Pull — Volume", movements:[
+   {name:"Overhead Press",        ...STR(5,5,"70% 1RM","")},
+   {name:"Barbell Bent-Over Row", ...STR(4,8,"65% 1RM","")},
+   {name:"Barbell Floor Press",   ...STR(3,8,"65% 1RM","Elbows 45°, full range")},
+ ]},
+ metcon:{name:"AMRAP 25", rounds:"25 min AMRAP", note:"Max rounds", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Air Squats","33","reps",""),
+ ]}
+},
+{week:3, day:4, label:"Thursday", type:"hybrid", duration:"85 min",
+ strength:{focus:"Squat / Hinge — Volume", movements:[
+   {name:"Deadlift",    ...STR(5,4,"75% 1RM","")},
+   {name:"Front Squat", ...STR(4,5,"65% 1RM","")},
+ ]},
+ metcon:{name:"LONG CHIPPER", rounds:1, note:"For time", exercises:[
+   ME("Burpees","55","reps",""),
+   ME("Dips","55","reps",""),
+   ME("Sit-ups","88","reps",""),
+   ME("Push-ups","83","reps",""),
+   ME("Flutter Kicks","88","4-ct reps",""),
+   ME("Sandbag Carry","800m","carry","55 lb, no drops"),
+ ]}
+},
+{week:3, day:5, label:"Friday", type:"run-met", duration:"85 min",
+ run:{distance:"5 mi", pace:"Moderate effort throughout — do not stop", note:"Long run day. Biggest aerobic stimulus of the week."},
+ metcon:{name:"PULL & PUSH FINISHER", rounds:1, note:"After long run", exercises:[
+   ME("Pull-ups","44","reps","accumulate"),
+   ME("Push-ups","88","reps","accumulate"),
+   ME("Sit-ups","88","reps","accumulate"),
+ ]}
+},
+{week:3, day:6, label:"Saturday", type:"ruck-met", duration:"75 min",
+ ruck:{distance:"2.5 mi", weight:"40 lb", pace:"4.5 mph"},
+ metcon:{name:"POST-RUCK CHIPPER", rounds:1, note:"Immediately after ruck", exercises:[
+   ME("Burpees","33","reps",""),
+   ME("Push-ups","55","reps",""),
+   ME("Sit-ups","55","reps",""),
+   ME("Pull-ups","28","reps",""),
+   ME("Squats","55","reps",""),
+ ]}
+},
+{week:3, day:7, label:"Sunday", type:"rest"},
+
+// ── WEEK 4 ── ~10.5 mi total
+{week:4, day:1, label:"Monday", type:"hybrid", duration:"80 min",
+ strength:{focus:"Squat / Hinge", movements:[
+   {name:"Back Squat",        ...STR(5,5,"72% 1RM","")},
+   {name:"Romanian Deadlift", ...STR(4,8,"67% 1RM","")},
+ ]},
+ metcon:{name:"CHIPPER D", rounds:1, note:"For time", exercises:[
+   ME("Burpees","61","reps",""),
+   ME("Pull-ups","50","reps",""),
+   ME("Push-ups","88","reps",""),
+   ME("Air Squats","88","reps",""),
+   ME("Sit-ups","88","reps",""),
+   ME("Shuttle Runs","18×20m","sprints",""),
+ ]}
+},
+{week:4, day:2, label:"Tuesday", type:"run-met", duration:"80 min",
+ run:{distance:"4.5 mi", pace:"Negative split — last mile at tempo effort", note:""},
+ metcon:{name:"TRIPLET GRIND+", rounds:8, note:"8 rounds for time — after run", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Squats","33","reps",""),
+ ]}
+},
+{week:4, day:3, label:"Wednesday", type:"hybrid", duration:"80 min",
+ strength:{focus:"Press / Pull", movements:[
+   {name:"Overhead Press",        ...STR(5,5,"72% 1RM","")},
+   {name:"Barbell Bent-Over Row", ...STR(4,8,"67% 1RM","")},
+   {name:"Barbell Floor Press",   ...STR(3,8,"67% 1RM","")},
+ ]},
+ metcon:{name:"AMRAP 25", rounds:"25 min AMRAP", note:"Max rounds — beat Wk3 score", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Air Squats","33","reps",""),
+ ]}
+},
+{week:4, day:4, label:"Thursday", type:"hybrid", duration:"85 min",
+ strength:{focus:"Squat / Hinge", movements:[
+   {name:"Deadlift",    ...STR(5,4,"77% 1RM","")},
+   {name:"Front Squat", ...STR(4,5,"67% 1RM","")},
+ ]},
+ metcon:{name:"LONG CHIPPER+", rounds:1, note:"For time", exercises:[
+   ME("Burpees","61","reps",""),
+   ME("Dips","61","reps",""),
+   ME("Sit-ups","99","reps",""),
+   ME("Push-ups","88","reps",""),
+   ME("Flutter Kicks","99","4-ct reps",""),
+   ME("Sandbag Carry","1000m","carry","55 lb"),
+ ]}
+},
+{week:4, day:5, label:"Friday", type:"run-met", duration:"85 min",
+ run:{distance:"5.5 mi", pace:"Moderate effort — push miles 4 and 5", note:"Long run day. Beat last week's pace."},
+ metcon:{name:"PULL & PUSH FINISHER+", rounds:1, note:"After long run", exercises:[
+   ME("Pull-ups","55","reps","accumulate"),
+   ME("Push-ups","99","reps","accumulate"),
+   ME("Sit-ups","99","reps","accumulate"),
+ ]}
+},
+{week:4, day:6, label:"Saturday", type:"ruck-met", duration:"80 min",
+ ruck:{distance:"2.5 mi", weight:"40 lb", pace:"4.5 mph"},
+ metcon:{name:"POST-RUCK CHIPPER+", rounds:1, note:"Immediately after ruck", exercises:[
+   ME("Burpees","39","reps",""),
+   ME("Push-ups","66","reps",""),
+   ME("Sit-ups","66","reps",""),
+   ME("Pull-ups","33","reps",""),
+   ME("Squats","66","reps",""),
+ ]}
+},
+{week:4, day:7, label:"Sunday", type:"rest"},
+
+// ── WEEK 5 ── ~11 mi total
+{week:5, day:1, label:"Monday", type:"hybrid", duration:"85 min",
+ strength:{focus:"Squat / Hinge — Intensity", movements:[
+   {name:"Back Squat",        ...STR(5,3,"80% 1RM","Heavy — spot up, no misses")},
+   {name:"Romanian Deadlift", ...STR(4,6,"72% 1RM","")},
+   {name:"Barbell Lunge",     ...STR(3,8,"BW or light","Each leg, controlled")},
+ ]},
+ metcon:{name:"SPEED CHIPPER", rounds:1, note:"For time — beat previous chip times", exercises:[
+   ME("Burpees","55","reps",""),
+   ME("Pull-ups","44","reps",""),
+   ME("Push-ups","77","reps",""),
+   ME("Air Squats","77","reps",""),
+   ME("Sit-ups","77","reps",""),
+   ME("Shuttle Runs","17×20m","sprints",""),
+ ]}
+},
+{week:5, day:2, label:"Tuesday", type:"run-met", duration:"80 min",
+ run:{distance:"4.5 mi", pace:"Aerobic base — last mile at tempo", note:"Two-mile warm-up, two miles moderate, 0.5 mile push"},
+ metcon:{name:"TRIPLET + SPRINT", rounds:8, note:"8 rounds — less rest than Wk4", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Squats","33","reps",""),
+   ME("200m Sprint","1","run","full effort between rounds"),
+ ]}
+},
+{week:5, day:3, label:"Wednesday", type:"hybrid", duration:"85 min",
+ strength:{focus:"Press / Pull — Intensity", movements:[
+   {name:"Overhead Press",        ...STR(5,3,"80% 1RM","")},
+   {name:"Barbell Bent-Over Row", ...STR(4,6,"75% 1RM","")},
+   {name:"Barbell Floor Press",   ...STR(3,6,"75% 1RM","")},
+ ]},
+ metcon:{name:"AMRAP 28", rounds:"28 min AMRAP", note:"Max rounds", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Air Squats","33","reps",""),
+ ]}
+},
+{week:5, day:4, label:"Thursday", type:"hybrid", duration:"85 min",
+ strength:{focus:"Squat / Hinge — Intensity", movements:[
+   {name:"Deadlift",    ...STR(4,3,"82% 1RM","Heavy singles-adjacent — no rounding")},
+   {name:"Front Squat", ...STR(4,4,"72% 1RM","")},
+ ]},
+ metcon:{name:"MASS CHIPPER", rounds:1, note:"For time", exercises:[
+   ME("Burpees","66","reps",""),
+   ME("Dips","66","reps",""),
+   ME("Sit-ups","110","reps",""),
+   ME("Push-ups","99","reps",""),
+   ME("Flutter Kicks","110","4-ct reps",""),
+   ME("Sandbag Carry","1000m","carry","60 lb"),
+ ]}
+},
+{week:5, day:5, label:"Friday", type:"run-met", duration:"90 min",
+ run:{distance:"6 mi", pace:"Moderate effort — do not sprint, do not stop", note:"Long run day. Biggest run of weeks 5–6."},
+ metcon:{name:"INTERVAL FINISHER", rounds:1, note:"After long run", exercises:[
+   ME("Pull-ups","55","reps","accumulate"),
+   ME("Dips","55","reps","accumulate"),
+   ME("Sit-ups","110","reps","accumulate"),
+   ME("Burpees","33","reps","accumulate"),
+ ]}
+},
+{week:5, day:6, label:"Saturday", type:"ruck-met", duration:"80 min",
+ ruck:{distance:"3 mi", weight:"45 lb", pace:"4.5 mph"},
+ metcon:{name:"RUCK FINISHER", rounds:1, note:"Immediately after ruck", exercises:[
+   ME("Burpees","33","reps",""),
+   ME("Push-ups","66","reps",""),
+   ME("Sit-ups","66","reps",""),
+   ME("Pull-ups","33","reps",""),
+   ME("Squats","66","reps",""),
+ ]}
+},
+{week:5, day:7, label:"Sunday", type:"rest"},
+
+// ── WEEK 6 ── ~11.5 mi total
+{week:6, day:1, label:"Monday", type:"hybrid", duration:"85 min",
+ strength:{focus:"Squat / Hinge", movements:[
+   {name:"Back Squat",        ...STR(5,3,"82% 1RM","")},
+   {name:"Romanian Deadlift", ...STR(4,6,"74% 1RM","")},
+   {name:"Barbell Lunge",     ...STR(3,8,"add 10 lb from Wk5","")},
+ ]},
+ metcon:{name:"SPEED CHIPPER+", rounds:1, note:"For time — PR attempt", exercises:[
+   ME("Burpees","61","reps",""),
+   ME("Pull-ups","50","reps",""),
+   ME("Push-ups","88","reps",""),
+   ME("Air Squats","88","reps",""),
+   ME("Sit-ups","88","reps",""),
+   ME("Shuttle Runs","20×20m","sprints",""),
+ ]}
+},
+{week:6, day:2, label:"Tuesday", type:"run-met", duration:"85 min",
+ run:{distance:"5 mi", pace:"Negative split — second half faster than first", note:""},
+ metcon:{name:"TRIPLET + SPRINT+", rounds:9, note:"9 rounds", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Squats","33","reps",""),
+   ME("200m Sprint","1","run",""),
+ ]}
+},
+{week:6, day:3, label:"Wednesday", type:"hybrid", duration:"85 min",
+ strength:{focus:"Press / Pull", movements:[
+   {name:"Overhead Press",        ...STR(5,3,"82% 1RM","")},
+   {name:"Barbell Bent-Over Row", ...STR(4,6,"77% 1RM","")},
+   {name:"Barbell Floor Press",   ...STR(3,6,"77% 1RM","")},
+ ]},
+ metcon:{name:"AMRAP 28", rounds:"28 min AMRAP", note:"Beat Wk5 round count", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Air Squats","33","reps",""),
+ ]}
+},
+{week:6, day:4, label:"Thursday", type:"hybrid", duration:"85 min",
+ strength:{focus:"Squat / Hinge", movements:[
+   {name:"Deadlift",    ...STR(4,3,"85% 1RM","")},
+   {name:"Front Squat", ...STR(4,4,"74% 1RM","")},
+ ]},
+ metcon:{name:"MASS CHIPPER+", rounds:1, note:"For time", exercises:[
+   ME("Burpees","72","reps",""),
+   ME("Dips","72","reps",""),
+   ME("Sit-ups","121","reps",""),
+   ME("Push-ups","105","reps",""),
+   ME("Flutter Kicks","121","4-ct reps",""),
+   ME("Sandbag Carry","1200m","carry","60 lb"),
+ ]}
+},
+{week:6, day:5, label:"Friday", type:"run-met", duration:"90 min",
+ run:{distance:"6.5 mi", pace:"Moderate effort — PR your 6-mile split", note:"Long run day. Add half mile from last week."},
+ metcon:{name:"INTERVAL FINISHER+", rounds:1, note:"After long run", exercises:[
+   ME("Pull-ups","61","reps","accumulate"),
+   ME("Dips","61","reps","accumulate"),
+   ME("Sit-ups","121","reps","accumulate"),
+   ME("Burpees","39","reps","accumulate"),
+ ]}
+},
+{week:6, day:6, label:"Saturday", type:"ruck-met", duration:"80 min",
+ ruck:{distance:"3 mi", weight:"45 lb", pace:"4.5 mph"},
+ metcon:{name:"RUCK FINISHER+", rounds:1, note:"Immediately after ruck", exercises:[
+   ME("Burpees","39","reps",""),
+   ME("Push-ups","77","reps",""),
+   ME("Sit-ups","77","reps",""),
+   ME("Pull-ups","39","reps",""),
+   ME("Squats","77","reps",""),
+ ]}
+},
+{week:6, day:7, label:"Sunday", type:"rest"},
+
+// ── WEEK 7 ── ~12 mi total (PEAK)
+{week:7, day:1, label:"Monday", type:"hybrid", duration:"85 min",
+ strength:{focus:"Squat / Hinge — PEAK", movements:[
+   {name:"Back Squat", ...STR(3,2,"88% 1RM","Near-max — treat each rep as a test")},
+   {name:"Deadlift",   ...STR(3,2,"88% 1RM","Same approach")},
+ ]},
+ metcon:{name:"PEAK CHIPPER", rounds:1, note:"For time — PR attempt", exercises:[
+   ME("Burpees","66","reps",""),
+   ME("Pull-ups","55","reps",""),
+   ME("Push-ups","110","reps",""),
+   ME("Air Squats","110","reps",""),
+   ME("Sit-ups","110","reps",""),
+   ME("Shuttle Runs","22×20m","sprints",""),
+ ]}
+},
+{week:7, day:2, label:"Tuesday", type:"run-met", duration:"85 min",
+ run:{distance:"5 mi", pace:"Hard aerobic — pace you could hold for 10K", note:"Peak week medium run — push the pace"},
+ metcon:{name:"TRIPLET PEAK", rounds:10, note:"10 rounds for time — after run", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Squats","33","reps",""),
+   ME("200m Sprint","1","run",""),
+ ]}
+},
+{week:7, day:3, label:"Wednesday", type:"hybrid", duration:"85 min",
+ strength:{focus:"Press / Pull — PEAK", movements:[
+   {name:"Overhead Press",        ...STR(3,2,"88% 1RM","")},
+   {name:"Barbell Bent-Over Row", ...STR(3,4,"80% 1RM","")},
+   {name:"Barbell Floor Press",   ...STR(3,4,"80% 1RM","")},
+ ]},
+ metcon:{name:"AMRAP 30", rounds:"30 min AMRAP", note:"Max rounds — all-out", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Air Squats","33","reps",""),
+ ]}
+},
+{week:7, day:4, label:"Thursday", type:"hybrid", duration:"85 min",
+ strength:{focus:"Squat / Hinge", movements:[
+   {name:"Front Squat",        ...STR(3,3,"80% 1RM","")},
+   {name:"Romanian Deadlift",  ...STR(3,5,"78% 1RM","")},
+ ]},
+ metcon:{name:"BEAST CHIPPER", rounds:1, note:"For time", exercises:[
+   ME("Burpees","77","reps",""),
+   ME("Dips","77","reps",""),
+   ME("Sit-ups","132","reps",""),
+   ME("Push-ups","110","reps",""),
+   ME("Flutter Kicks","132","4-ct reps",""),
+   ME("Sandbag Carry","1200m","carry","65 lb"),
+ ]}
+},
+{week:7, day:5, label:"Friday", type:"run-met", duration:"95 min",
+ run:{distance:"7 mi", pace:"Sustained moderate effort — do not bonk", note:"Peak long run. This is the hardest run of the program."},
+ metcon:{name:"PEAK INTERVAL FINISHER", rounds:1, note:"After long run — gut check", exercises:[
+   ME("Pull-ups","66","reps","accumulate"),
+   ME("Dips","66","reps","accumulate"),
+   ME("Sit-ups","132","reps","accumulate"),
+   ME("Burpees","44","reps","accumulate"),
+ ]}
+},
+{week:7, day:6, label:"Saturday", type:"ruck-met", duration:"80 min",
+ ruck:{distance:"3 mi", weight:"45 lb", pace:"Sub-4.5 mph"},
+ metcon:{name:"PEAK FINISHER", rounds:1, note:"Final big ruck finish", exercises:[
+   ME("Burpees","44","reps",""),
+   ME("Push-ups","88","reps",""),
+   ME("Sit-ups","88","reps",""),
+   ME("Pull-ups","44","reps",""),
+   ME("Squats","88","reps",""),
+ ]}
+},
+{week:7, day:7, label:"Sunday", type:"rest"},
+
+// ── WEEK 8 ── ~8 mi total (TAPER)
+{week:8, day:1, label:"Monday", type:"hybrid", duration:"70 min",
+ strength:{focus:"Squat / Hinge — Taper", movements:[
+   {name:"Back Squat", ...STR(3,3,"75% 1RM","Taper — feel the weight move fast")},
+   {name:"Deadlift",   ...STR(3,3,"75% 1RM","Same intent")},
+ ]},
+ metcon:{name:"TAPER CHIPPER", rounds:1, note:"For time — stay sharp", exercises:[
+   ME("Burpees","44","reps",""),
+   ME("Pull-ups","39","reps",""),
+   ME("Push-ups","66","reps",""),
+   ME("Air Squats","66","reps",""),
+   ME("Sit-ups","66","reps",""),
+ ]}
+},
+{week:8, day:2, label:"Tuesday", type:"run-met", duration:"60 min",
+ run:{distance:"3 mi", pace:"Easy to moderate — stay fresh", note:"Taper run. No heroics. Feel light."},
+ metcon:{name:"TAPER METCON", rounds:5, note:"5 rounds, controlled effort", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Squats","33","reps",""),
+ ]}
+},
+{week:8, day:3, label:"Wednesday", type:"hybrid", duration:"70 min",
+ strength:{focus:"Press / Pull — Taper", movements:[
+   {name:"Overhead Press",        ...STR(3,3,"75% 1RM","")},
+   {name:"Barbell Bent-Over Row", ...STR(3,5,"72% 1RM","")},
+ ]},
+ metcon:{name:"AMRAP 20 TAPER", rounds:"20 min AMRAP", note:"Controlled — move well", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Air Squats","33","reps",""),
+ ]}
+},
+{week:8, day:4, label:"Thursday", type:"metcon", duration:"60 min",
+ metcon:{name:"SELECTION SIM", rounds:1, note:"MOCK PERFORMANCE TEST", exercises:[
+   ME("2-Mile Run","1","for time","Record your time — benchmark"),
+   ME("Pull-ups — max reps","1","max","2 min rest after run"),
+   ME("Push-ups — 2 min","1","max",""),
+   ME("Sit-ups — 2 min","1","max",""),
+   ME("400m Sprint","1","for time","Record your time"),
+ ]}
+},
+{week:8, day:5, label:"Friday", type:"run-met", duration:"55 min",
+ run:{distance:"2 mi", pace:"Easy — flush the legs", note:"Short and easy. Save everything for the gate."},
+ metcon:{name:"MOVEMENT FLUSH", rounds:3, note:"Easy pace", exercises:[
+   ME("Pull-ups","11","reps",""),
+   ME("Push-ups","22","reps",""),
+   ME("Squats","22","reps",""),
+   ME("Sit-ups","22","reps",""),
+ ]}
+},
+{week:8, day:6, label:"Saturday", type:"ruck-met", duration:"60 min",
+ ruck:{distance:"2 mi", weight:"35 lb", pace:"Easy pace"},
+ metcon:{name:"FINAL FLUSH", rounds:1, note:"Light — save your legs", exercises:[
+   ME("Push-ups","44","reps",""),
+   ME("Sit-ups","44","reps",""),
+   ME("Pull-ups","22","reps",""),
+   ME("Squats","44","reps",""),
+ ]}
+},
+{week:8, day:7, label:"Sunday", type:"rest"},
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+const TOTAL_WEEKS = 8;
+const STORAGE_KEY = 'irongate_progress_v1';
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return { completedDays: [], currentWeek: 1, currentDay: null };
+    const parsed = JSON.parse(raw);
+    return {
+      completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays : [],
+      currentWeek: parsed.currentWeek || 1,
+      currentDay: parsed.currentDay || null,
+    };
+  }catch(e){
+    return { completedDays: [], currentWeek: 1, currentDay: null };
+  }
+}
+
+function saveProgress(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      completedDays: Array.from(completedDays),
+      currentWeek,
+      currentDay,
+    }));
+  }catch(e){ /* storage unavailable — fail silently */ }
+}
+
+const _initial = loadProgress();
+let currentWeek = _initial.currentWeek;
+let currentDay = _initial.currentDay;
+const completedDays = new Set(_initial.completedDays);
+
+function weekDays(w){ return PROGRAM.filter(d=>d.week===w); }
+function phaseFor(w){ return PHASES.find(p=>p.weeks.includes(w)); }
+function dayKey(d){ return `w${d.week}d${d.day}`; }
+
+// ─── RENDER HELPERS ──────────────────────────────────────────────────────────
+function pillClass(type){
+  if(type==='hybrid')   return 'pill-hybrid';
+  if(type==='metcon')   return 'pill-met';
+  if(type==='ruck-met') return 'pill-str';
+  if(type==='run-met')  return 'pill-run';
+  return 'pill-rest';
+}
+function pillLabel(type){
+  if(type==='hybrid')   return 'STR+MET';
+  if(type==='metcon')   return 'METCON';
+  if(type==='ruck-met') return 'RUCK+MET';
+  if(type==='run-met')  return 'RUN+MET';
+  return 'REST';
+}
+
+function renderStrBlock(str){
+  return `<div class="block-wrap">
+    <div class="section-head str-color">
+      <span>// Strength · ${str.focus}</span>
+      <div class="section-divider"></div>
+    </div>
+    <div>
+      ${str.movements.map((m,i)=>`
+        <div class="ex-row" onclick="this.classList.toggle('done')">
+          <div class="ex-idx">${String(i+1).padStart(2,'0')}</div>
+          <div>
+            <div class="ex-row-name">${m.name}</div>
+            <div class="ex-row-note">${m.sets}×${m.reps} @ ${m.load}${m.note ? ' · '+m.note : ''}</div>
+          </div>
+          <div class="ex-row-spec">${m.sets}×${m.reps}<span class="unit">sets×reps</span></div>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+function renderMetBlock(met, prefix){
+  return `<div class="block-wrap">
+    <div class="section-head met-color">
+      <span>// ${met.name} · ${met.note}</span>
+      <div class="section-divider"></div>
+    </div>
+    <div>
+      ${met.exercises.map((e,i)=>`
+        <div class="ex-row" onclick="this.classList.toggle('done')">
+          <div class="ex-idx">${String(i+1).padStart(2,'0')}</div>
+          <div>
+            <div class="ex-row-name">${e.name}</div>
+            ${e.note ? `<div class="ex-row-note">${e.note}</div>` : ''}
+          </div>
+          <div class="ex-row-spec">${e.spec}<span class="unit">${e.unit}</span></div>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+function renderRuckBlock(ruck){
+  return `<div class="block-wrap">
+    <div class="section-head ruck-color">
+      <span>// Ruck March · Complete Before Metcon</span>
+      <div class="section-divider"></div>
+    </div>
+    <div>
+      <div class="ex-row" onclick="this.classList.toggle('done')">
+        <div class="ex-idx">01</div>
+        <div>
+          <div class="ex-row-name">Ruck March</div>
+          <div class="ex-row-note">${ruck.weight} pack · ${ruck.pace} pace${ruck.note ? ' · '+ruck.note : ''}</div>
+        </div>
+        <div class="ex-row-spec">${ruck.distance}<span class="unit">distance</span></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderRunBlock(run){
+  return `<div class="block-wrap">
+    <div class="section-head run-color">
+      <span>// Run · Complete Before Metcon</span>
+      <div class="section-divider"></div>
+    </div>
+    <div>
+      <div class="ex-row" onclick="this.classList.toggle('done')">
+        <div class="ex-idx">01</div>
+        <div>
+          <div class="ex-row-name">Distance Run</div>
+          <div class="ex-row-note">${run.pace}${run.note ? ' · '+run.note : ''}</div>
+        </div>
+        <div class="ex-row-spec">${run.distance}<span class="unit">distance</span></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─── WEEK STATS ──────────────────────────────────────────────────────────────
+function weekStats(w){
+  const days = weekDays(w).filter(d=>d.type!=='rest');
+  let totalReps=0, workouts=days.length, ruckMi=0, runMi=0, strSets=0;
+  days.forEach(d=>{
+    if(d.metcon) d.metcon.exercises.forEach(e=>{
+      const n=parseFloat(e.spec)||0;
+      if(e.unit==='reps'||e.unit==='4-ct reps') totalReps+=n;
+    });
+    if(d.ruck){ ruckMi+=parseFloat(d.ruck.distance)||0; }
+    if(d.run){  runMi +=parseFloat(d.run.distance)||0;  }
+    if(d.strength) d.strength.movements.forEach(m=>strSets+=m.sets);
+  });
+  const totalMi = (ruckMi+runMi).toFixed(1);
+  return {workouts, totalReps, ruckMi:ruckMi.toFixed(1), runMi:runMi.toFixed(1), totalMi, strSets};
+}
+
+// ─── MAIN RENDER ─────────────────────────────────────────────────────────────
+function render(){
+  const wDays = weekDays(currentWeek);
+  const phase  = phaseFor(currentWeek);
+  const stats  = weekStats(currentWeek);
+
+  let sidebarHTML = `<div class="sidebar-head">Week ${currentWeek} · Days</div>`;
+  wDays.forEach(d=>{
+    const dk=dayKey(d);
+    const isDone=completedDays.has(dk);
+    sidebarHTML += `<div class="day-btn${currentDay===dk?' active':''}${d.type==='rest'?' rest-day':''}${isDone?' completed':''}" onclick="selectDay('${dk}')">
+      <div class="day-num">D${d.day}</div>
+      <div class="day-label">${d.label}</div>
+      <div class="day-type-pill ${pillClass(d.type)}">${pillLabel(d.type)}</div>
+      <div class="day-done-dot"></div>
+    </div>`;
+  });
+
+  let mobileDayHTML = wDays.map(d=>{
+    const dk=dayKey(d);
+    return `<button class="mday-btn${currentDay===dk?' active':''}${completedDays.has(dk)?' done-m':''}" onclick="selectDay('${dk}')">${d.label.slice(0,3)}</button>`;
+  }).join('');
+
+  const daysThisWeek=wDays.filter(d=>d.type!=='rest').length;
+  const doneDays=wDays.filter(d=>completedDays.has(dayKey(d))).length;
+  const pct=daysThisWeek>0?Math.round(doneDays/daysThisWeek*100):0;
+
+  let dayHTML='';
+  if(!currentDay){
+    dayHTML=`<div style="padding:2rem 0;color:var(--muted);font-family:var(--mono);font-size:0.75rem;letter-spacing:0.1em">SELECT A DAY TO BEGIN →</div>`;
+  } else {
+    const d=PROGRAM.find(x=>dayKey(x)===currentDay);
+    if(d){
+      const dk=dayKey(d);
+      if(d.type==='rest'){
+        dayHTML=`<div class="rest-card"><div><div class="rest-label">Rest Day · ${d.label}</div><div class="rest-note">Active recovery only — walk, stretch, mobility work. No training.</div></div></div>`;
+      } else {
+        const isDone=completedDays.has(dk);
+        dayHTML=`<div class="day-card" id="dc_${dk}">
+          <div class="day-card-header">
+            <div class="day-card-num">W${d.week}·D${d.day}</div>
+            <div class="day-card-title">${d.label} — ${pillLabel(d.type)}</div>
+            <div class="day-card-meta">${d.duration||''}</div>
+          </div>
+          <div class="day-card-body">
+            ${d.strength ? renderStrBlock(d.strength) : ''}
+            ${d.run      ? renderRunBlock(d.run)       : ''}
+            ${d.ruck     ? renderRuckBlock(d.ruck)     : ''}
+            ${d.metcon   ? renderMetBlock(d.metcon,dk) : ''}
+            <button class="mark-done-btn${isDone?' day-complete':''}" onclick="markDayDone('${dk}')">
+              ${isDone ? '✓ DAY COMPLETE' : 'MARK DAY COMPLETE'}
+            </button>
+          </div>
+        </div>`;
+      }
+    }
+  }
+
+  let tabsHTML='';
+  for(let w=1;w<=TOTAL_WEEKS;w++){
+    const wProgress=weekDays(w).filter(d=>completedDays.has(dayKey(d))).length>0;
+    tabsHTML+=`<div class="wtab${currentWeek===w?' active':''}${wProgress?' has-progress':''}" onclick="selectWeek(${w})">
+      WK ${w} <span style="color:var(--muted);font-size:0.55rem;margin-left:0.3rem">${phaseFor(w)?phaseFor(w).name.toUpperCase():''}</span>
+      <div class="wdot"></div>
+    </div>`;
+  }
+
+  document.getElementById('app').innerHTML=`
+    <div class="topbar">
+      <div class="topbar-brand">IRON<span>GATE</span></div>
+      <div class="week-tabs">${tabsHTML}</div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-eyebrow">// 8-Week SF Selection Prep · Metabolic Conditioning Program</div>
+      <h1>Week ${currentWeek}<br><em>${phase?phase.name:''}</em></h1>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-val">${stats.workouts}</div><div class="hstat-key">Training Days</div></div>
+        <div class="hstat"><div class="hstat-val">${stats.strSets}</div><div class="hstat-key">Strength Sets</div></div>
+        <div class="hstat"><div class="hstat-val">${stats.totalReps}+</div><div class="hstat-key">Metcon Reps</div></div>
+        <div class="hstat"><div class="hstat-val">${stats.runMi} mi</div><div class="hstat-key">Run Miles</div></div>
+        <div class="hstat"><div class="hstat-val">${stats.ruckMi} mi</div><div class="hstat-key">Ruck Miles</div></div>
+        <div class="hstat"><div class="hstat-val">${stats.totalMi} mi</div><div class="hstat-key">Total Miles</div></div>
+        <div class="hstat"><div class="hstat-val">${pct}%</div><div class="hstat-key">Week Done</div></div>
+      </div>
+      <div style="margin-top:0.75rem;font-size:0.8rem;color:var(--dim);max-width:60ch">${phase?phase.intent:''}</div>
+    </div>
+
+    <div class="mobile-day-select">${mobileDayHTML}</div>
+
+    <div class="layout">
+      <div class="sidebar">${sidebarHTML}</div>
+      <div class="content">
+        <div class="week-progress-bar"><div class="week-progress-fill" style="width:${pct}%"></div></div>
+        ${dayHTML}
+        <div class="week-summary">
+          <div class="wsummary-title">// Week ${currentWeek} Volume Summary</div>
+          <div class="wsummary-grid">
+            <div class="wsummary-cell"><div class="wsummary-val">${stats.workouts}/6</div><div class="wsummary-key">Training Days</div></div>
+            <div class="wsummary-cell"><div class="wsummary-val">${stats.strSets}</div><div class="wsummary-key">Strength Sets</div></div>
+            <div class="wsummary-cell"><div class="wsummary-val">${stats.totalReps}+</div><div class="wsummary-key">Metcon Reps</div></div>
+            <div class="wsummary-cell"><div class="wsummary-val">${stats.runMi} mi</div><div class="wsummary-key">Run Miles</div></div>
+            <div class="wsummary-cell"><div class="wsummary-val">${stats.ruckMi} mi</div><div class="wsummary-key">Ruck Miles</div></div>
+            <div class="wsummary-cell"><div class="wsummary-val">${stats.totalMi} mi</div><div class="wsummary-key">Total Miles</div></div>
+            <div class="wsummary-cell"><div class="wsummary-val">${doneDays}/${daysThisWeek}</div><div class="wsummary-key">Days Done</div></div>
+          </div>
+          <button class="reset-btn" onclick="resetProgress()">RESET ALL PROGRESS</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function selectWeek(w){currentWeek=w;currentDay=null;saveProgress();render();window.scrollTo({top:0,behavior:'smooth'});}
+function selectDay(dk){currentDay=dk;saveProgress();render();}
+function markDayDone(dk){completedDays.add(dk);saveProgress();render();}
+function resetProgress(){
+  if(!confirm('Reset all completed days and start over? This cannot be undone.')) return;
+  completedDays.clear();
+  currentWeek=1;
+  currentDay=null;
+  saveProgress();
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+render();
+
+// ─── PWA: register service worker ─────────────────────────────────────────
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
